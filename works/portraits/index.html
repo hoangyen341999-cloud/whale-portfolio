@@ -63,4 +63,6 @@ let touch
 $('#big').ontouchstart=e=>touch=e.touches.length===1?e.touches[0].clientX:null
 $('#big').ontouchend=e=>{if(touch!=null&&e.changedTouches.length){const dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>55)show(i+(dx<0?1:-1))}}
 nav.forEach((b,k)=>b.onclick=()=>tab(k));tab(0)
+
+window.frameElement?.dispatchEvent(new Event('whale-ready'))
 </script></html>
