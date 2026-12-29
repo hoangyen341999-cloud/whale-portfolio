@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1019">
+<title>鲸海工坊 · 互动作品集</title>
+<meta name="description" content="鲸海工坊的个人互动作品集。走进鲸背上的小镇，翻开仙侠画卷，或在回合沙盘里尝试新的决策。">
+<link rel="icon" href="whale.svg" type="image/svg+xml">
+<link rel="stylesheet" href="main.css">
+<script defer src="catalog.js"></script>
+<script defer src="settings.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#library">跳到作品库</a>
+<header id="top">
+  <div class="wrap mast">
+    <a href="#home" class="brand" aria-label="鲸海工坊首页"><img src="whale.svg" width="48" height="40" alt="">鲸海工坊</a>
+    <nav aria-label="主导航">
+      <a href="#home" class="current">首页</a>
+      <a href="#library">作品库</a>
+      <button data-action="about">关于工坊</button>
+    </nav>
+    <div class="tools">
+      <button id="find" data-action="find" aria-label="搜索作品"><span data-icon="search"></span><span class="search-label">搜索作品</span><kbd>/</kbd></button>
+      <span class="split"></span>
+      <a href="#saved" id="saved" aria-label="我的收藏"><span data-icon="heart"></span><span>我的收藏</span></a>
+      <button id="more" data-action="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="mobile-menu"><span data-icon="menu"></span></button>
+    </div>
+    <div id="mobile-menu" hidden>
+      <a href="#home">首页</a><a href="#library">作品库</a><a href="#saved">我的收藏</a><button data-action="about">关于工坊</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-label="精选作品" aria-roledescription="轮播图" tabindex="0">
+    <div class="scenery"></div>
+    <div class="wrap feature">
+      <div id="feature-copy" aria-live="polite"></div>
+      <div class="slider">
+        <div id="dots" aria-label="选择精选作品"></div>
+        <div class="arrows">
+          <button data-action="prev" class="circle" aria-label="上一个精选作品"><span data-icon="left"></span></button>
+          <button data-action="next" class="circle" aria-label="下一个精选作品"><span data-icon="right"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="library" class="wrap library" aria-label="作品库">
+    <div class="library-heading" hidden>
+      <h1 id="library-title"></h1><span class="num"></span>
+      <a href="#home"><span data-icon="left"></span>回到首页</a>
+    </div>
+    <div class="browse">
+      <div class="filters" aria-label="按类型筛选作品"></div>
+      <div class="views" role="group" aria-label="显示方式">
+        <button data-view="grid" aria-label="网格视图" title="网格视图" aria-pressed="true"><span data-icon="grid"></span></button>
+        <button data-view="list" aria-label="列表视图" title="列表视图" aria-pressed="false"><span data-icon="list"></span></button>
+      </div>
+    </div>
+    <div id="work-count" class="sr" role="status"></div>
+    <div id="cards"></div>
+    <noscript>请开启浏览器的 JavaScript 功能查看作品集。</noscript>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="footline"><button class="footbrand" data-action="about"><img alt="" src="whale.svg" width="32">鲸海工坊</button><span id="summary"></span>
+  <button class="back-top" data-action="top">回到顶部<span data-icon="up"></span></button></div>
+  <div class="notice">部分画面由 AI 生成<span class="legal"></span></div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title"></dialog>
+<dialog id="player" aria-label="作品体验"></dialog>
+<dialog id="viewer" aria-label="作品画廊"></dialog>
+<div class="toast" role="status" hidden></div>
+</body>
+</html>
